@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer">
+<title>LoomVault · 跨目录选片体验</title><meta name="description" content="把散落在三个文件夹的旅行镜头放进一个暂存筐，标出想剪的几秒，再带走选片清单。无需登录。">
+<style>
+*{box-sizing:border-box}body{background:#111419;color:#eeeef1;font:15px/1.65 system-ui,"Microsoft YaHei",sans-serif;margin:0;--ln:#39414a;--ac:#c6f392;--muted:#a3afb9}main{width:min(94%,1150px);margin:auto}a{color:var(--ac);text-underline-offset:4px}header,footer,.split,.tools{display:flex;align-items:center;flex-wrap:wrap;gap:10px;justify-content:space-between}header,footer{padding:19px 0;border-bottom:1px solid var(--ln)}header b{color:var(--ac);font-size:21px;letter-spacing:-.6px}h1,h2,p{margin:0}h1{line-height:1.24;font-size:clamp(28px,4vw,46px);letter-spacing:-1px}h2{font-size:17px}p,small,footer{color:var(--muted)}.lead{padding:32px 0 24px}.lead p{margin-top:12px;max-width:850px}article{display:grid;grid-template-columns:1.7fr 1fr;gap:18px;align-items:start}.panel{border-radius:15px;background:#1c2027;border:1px solid #323b45;padding:19px}button,select,input{font:inherit;max-width:100%;font-size:14px;color:inherit;background:#252c35;border:1px solid #414b56;border-radius:7px;padding:7px 12px;cursor:pointer}button:hover{border-color:var(--ac)}button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #ffd68f;outline-offset:2px}button[aria-pressed=true],button.primary{background:var(--ac);border-color:var(--ac);color:#162218;font-weight:700}button:disabled{opacity:.55;cursor:default}figure{margin:14px 0 8px;aspect-ratio:2.35;position:relative;overflow:hidden;border-radius:8px;background:#132434}svg{display:block;width:100%;height:auto}figcaption{position:absolute;bottom:0;left:0;right:0;background:linear-gradient(transparent,#080b11cd);padding:26px 15px 10px;font:600 13px/1.6 monospace}.thumbs{display:flex;gap:8px;margin:13px 0 16px}.thumbs button{flex:1;text-align:left;padding:10px}.thumbs b{display:block}input[type=range]{width:100%;accent-color:var(--ac);padding:0;margin:10px 0}input[type=text]{flex:1;min-width:100px;cursor:text}.tools{margin-top:12px}.line{border:0;border-top:1px solid var(--ln);margin:15px 0}.empty{border:1px dashed #4c5861;border-radius:8px;margin:18px 0;padding:24px 15px}ol{padding:0;list-style:none}li{border-bottom:1px solid var(--ln);padding:12px 0;overflow-wrap:anywhere}li small{display:block}li button{font-size:12px;float:right;margin-left:8px}#note{font-size:14px;min-height:25px;color:var(--ac);margin-top:10px}#clock{font-variant-numeric:tabular-nums}#save{width:100%}.tips{margin:20px 0;padding:0 2px}.tips p{margin:6px 0;font-size:14px}footer{border-top:1px solid var(--ln);border-bottom:0;font-size:13px;margin:22px 0}kbd{font-family:monospace;color:white}
+@media(max-width:770px){article{grid-template-columns:1fr}.panel{padding:14px}.lead{padding:22px 0}.tools button{flex:auto}.thumbs button{font-size:13px}.tools input[type=text]{flex-basis:100%}select{font-size:16px}}
+</style></head>
+<body><main><header><b>◫　LoomVault</b><span>选片体验　/　模拟素材</span></header>
+<div class="lead"><h1>三天的镜头，放进同一个暂存筐。</h1><p>试着为一条旅行短片选一个开场和一个结尾。切换日期，选中镜头，拖动时间线标记入点和出点，最后带走你的清单。</p></div>
+<article><div class="panel"><div class="split"><h2>01　选镜头</h2><select id="folder" aria-label="切换素材目录"><option value="0">第 1 天　湖畔</option><option value="1">第 2 天　山口</option><option value="2">第 3 天　海湾</option></select></div>
+<figure><div id="scene"></div><figcaption id="file"></figcaption></figure>
+<div id="thumbs" class="thumbs"></div>
+<div class="split"><h2>02　标记时间</h2><small id="clock"></small></div><input type="range" aria-label="模拟时间线，单位秒" id="pos" min="0" max="15" value="0" step="1">
+<div class="tools"><button id="in">I　设入点</button><button id="out">O　设出点</button><span id="range"></span></div>
+<div class="tools"><input type="text" id="tag" maxlength="32" aria-label="镜头备注" placeholder="给片段起名，例如开场"><button class="primary" id="add">B　加入暂存筐</button></div>
+<div role="status" id="note"></div></div>
+<div class="panel"><div class="split"><h2>03　跨目录暂存筐</h2><button id="reset">重置</button></div><p id="total"></p><ol id="list"></ol><button id="save" class="primary" disabled>下载选片清单 .txt</button><hr class="line"><small>这里用静态插画模拟选片。下载内容仅含示例文件名、时间范围和备注。无需登录，不读取本机素材，刷新即清空。</small></div></article>
+<div class="tips"><h2>关于 Windows 桌面版</h2><p>桌面版可以跨目录暂存素材，用空格预览、I / O 标记范围、M 命名保存，再导出完整原片的副本。标记帮助你找到想剪的片段，不会自动裁切原片。</p><p>本页为独立交互演示，操作经过简化。安装包仍在测试，目前不提供下载或付费预订。</p></div>
+<footer><span>同席工具箱 · AI 辅助制作</span><a href="https://afdian.com/a/tongxitools" rel="noopener noreferrer" target="_blank">告诉作者你最需要的选片功能 ↗</a></footer></main><script>
+const byId=id=>document.getElementById(id);
+const names=['雾起','过湖','隘口','落日','余晖','蓝调'],folders=['湖畔','山口','海湾'],dur=[18,14,24,16,20,30];
+const colors=[['#52829b','#ffdfbd','#426c78','#1e4548'],['#427da3','#f0f3da','#477f93','#204458'],['#595e76','#f6bd86','#974e38','#392f44'],['#98404a','#ffa059','#9e4533','#402336'],['#695484','#f49d7f','#684462','#332c52'],['#1e2848','#766796','#363653','#151e36']];
+let pick=0,cart=new Map(),notes=[];
+function blank(){notes=names.map((_,i)=>({start:0,end:dur[i],tag:'',pos:0}))}
+function pic(i){
+ const [sky,lit,hill,deep]=colors[i],sun=[180,550,420,300,590,155][i],low=i>3;
+ return '<svg viewBox="0 0 800 340" role="img" aria-label="旅行镜头示意"><defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="'+sky+'"/><stop offset="1" stop-color="'+lit+'"/></linearGradient></defs><rect width="800" height="340" fill="url(#sky)"/><circle cx="'+sun+'" cy="'+(95+i%3*24)+'" r="39" fill="#fff2be"/><path d="M0 156L96 116 208 170 320 '+(low?198:62)+' 478 195 632 '+(low?163:96)+' 800 214V340H0Z" fill="'+hill+'"/><path d="M0 120L155 195 258 168 450 245 703 144 800 113V340H0Z" fill="'+deep+'"/>'+(i===2||i===3?'<path d="M452 244 Q280 272 517 296 T390 345" fill="none" stroke="'+lit+'" stroke-width="7"/>':'<path d="M0 220H800V340H0Z" fill="url(#sky)"/><path d="M'+sun+' 222l-18 8 48 4 -62 9 73 9 -42 5" fill="none" stroke="#ffe6b6" stroke-width="3"/><path d="M0 196L210 259 0 292ZM800 155L608 247 800 257Z" fill="'+deep+'"/>')+(low?'<path d="M628 233l7-105h20l7 105Z" fill="#f0dbb8"/><path d="M625 128h41l-21-16Z" fill="'+deep+'"/><rect x="640" y="135" width="11" height="10" fill="#ffab61"/>':'')+'</svg>'
+}
+const file=i=>'D'+(1+Math.floor(i/2))+' / '+folders[Math.floor(i/2)]+' / CAM_00'+(i+1)+'.MP4';
+const seg=n=>n.start+' – '+n.end+' 秒';
+function status(msg=''){byId('note').textContent=msg}
+function display(){
+ const n=notes[pick];byId('range').textContent=seg(n);byId('clock').textContent=n.pos+' / '+dur[pick]+' 秒';byId('add').textContent=cart.has(pick)?'B　更新标记':'B　加入暂存筐'
+}
+function choose(i){
+ pick=i; const n=notes[i];byId('scene').innerHTML=pic(i);byId('file').textContent=file(i);byId('pos').max=dur[i];byId('pos').value=n.pos;byId('tag').value=n.tag;
+ const tabs=byId('thumbs');tabs.replaceChildren();for(let j=i-i%2;j<=i-i%2+1;j++){const b=document.createElement('button');b.textContent=names[j]+'　'+dur[j]+'s';b.setAttribute('aria-pressed',String(j===i));b.onclick=()=>choose(j);tabs.append(b)}
+ display();status()
+}
+function draw(){
+ const list=byId('list');list.replaceChildren();let secs=0;
+ for(let [i,n] of cart){secs+=n.end-n.start;const item=document.createElement('li'),rm=document.createElement('button'),desc=document.createElement('small');rm.textContent='移除';rm.setAttribute('aria-label','移除'+names[i]);rm.onclick=()=>{cart.delete(i);draw();status('已移除 '+names[i])};desc.textContent=file(i);item.append(rm,(n.tag||names[i])+'　'+seg(n),desc);list.append(item)}
+ if(!cart.size){const tip=document.createElement('li');tip.className='empty';tip.textContent='先选一个开场。切到另一天后，已加入的镜头会保留在这里。';list.append(tip)}
+ byId('save').disabled=!cart.size;byId('total').textContent=cart.size+' 个镜头　·　标记时长共 '+secs+' 秒';display()
+}
+function mark(k){const n=notes[pick];if(k==='start'&&n.pos>=n.end||k==='end'&&n.pos<=n.start){status('入点需要早于出点，请移动时间线。');return}n[k]=n.pos;display();status('范围已标记。点下方绿色按钮保存到暂存筐。')}
+byId('in').onclick=()=>mark('start');byId('out').onclick=()=>mark('end');
+byId('pos').oninput=e=>{notes[pick].pos=Number(e.target.value);display()};
+byId('tag').oninput=e=>notes[pick].tag=e.target.value;
+byId('folder').onchange=e=>choose(2*Number(e.target.value));
+byId('add').onclick=()=>{cart.set(pick,{...notes[pick]});draw();status('已保存「'+names[pick]+'」。可切换日期继续选择。')};
+byId('save').onclick=()=>{if(!cart.size)return;const lines=['LoomVault · 模拟选片清单',...Array.from(cart,([i,n])=>file(i)+'　'+seg(n)+'　'+(n.tag||names[i]))];const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+lines.join('\r\n')],{type:'text/plain;charset=utf-8'}));a.download='LoomVault-demo.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1500)};
+document.addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey||e.repeat||e.target===byId('tag')||e.target===byId('folder'))return;const action={i:'in',o:'out',b:'add'}[e.key.toLowerCase()];if(action){e.preventDefault();byId(action).click()}});
+function reset(){cart.clear();blank();byId('folder').value='0';choose(0);draw()}byId('reset').onclick=reset;reset();
+</script></body></html>
