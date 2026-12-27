@@ -24,6 +24,19 @@ article{border-top:2px solid #d6bea6;padding-top:17px}h3{font-size:20px;margin:4
 details{border-top:1px solid #dfd6c9;padding:14px 0}summary{cursor:pointer;font-weight:600}
 footer{border-top:1px solid #e4dbce;margin-top:30px;align-items:flex-start}footer a{font-weight:600}
 @media(max-width:820px){.intro,.steps,.lottery,.help{grid-template-columns:1fr;gap:24px}.intro{padding-bottom:16px}h1{font-size:clamp(32px,7vw,48px)}.steps{margin-bottom:28px}.help{margin:36px 0}header,footer{gap:12px}.brand span{display:none}nav{gap:12px}header{padding:18px 0}}
+.actions{gap:10px;align-items:stretch}
+.actions a{display:inline-flex;justify-content:center;align-items:center;font-size:15px;padding:12px 17px;min-height:48px;border-radius:10px;text-decoration:none;font-weight:650}
+.try{color:#922e1d;background:#fff3e5;border:1px solid #dba98e}
+.try:hover{background:#ffead4}
+.actions+small{display:block;line-height:1.65}
+@media(max-width:820px){
+ .actions{margin:19px 0 9px;gap:9px}
+ .actions a{flex:1 1 150px;white-space:nowrap;padding-inline:10px}
+ .try,.try:hover{background:#af3926;color:#fff;border:1px solid #af3926}
+ .actions .download{background:#fffaf2;border:1px solid #dba98e;color:#922e1d}
+ .actions .download:hover{background:#ffead4}
+}
+@media(min-width:821px){.actions .download{order:-1}}
 </style>
 </head>
 <body>
@@ -32,8 +45,8 @@ footer{border-top:1px solid #e4dbce;margin-top:30px;align-items:flex-start}foote
 <section class="intro">
 <div><div class="kicker">30 人免费版　·　v1.0</div><h1>一份名单，<br>从桌牌用到抽奖。</h1>
 <p>办一场小型年会、培训或读书会，从 Excel 或 WPS 粘贴来宾名单，就能打印桌牌、查桌签到、抽出到场的幸运儿。打开后可断网使用。</p>
-<div class="actions"><a href="tongxi-free-30-v1.0.zip" class="download" download>下载 30 人免费版 ↓</a></div>
-<small>ZIP · 约 21 KB · 电脑解压后用 Edge 或 Chrome 打开</small></div>
+<div class="actions" id="download"><a class="try" href="try.html">在线试抽 3 人 →</a><a href="tongxi-free-30-v1.0.zip" class="download" download>下载电脑免费版 ↓</a></div>
+<small>手机也能试抽，演练使用虚构名单。<br>电脑免费版为 ZIP 文件，约 21 KB，解压后用 Edge 或 Chrome 打开。</small></div>
 <figure><img src="sign-in.jpg" width="1248" height="683" alt="同席签到演练界面，按姓名、部门、桌号搜索，可撤回误签"><figcaption>虚构演练名单　·　24 位来宾中已有 18 人签到</figcaption></figure>
 </section>
 <section class="steps" aria-label="使用流程"><article><b>01　会前</b><h3>名单有改动，桌牌一起排</h3><p>从表格复制姓名、部门和桌号。打印中心可生成对折桌牌和签到表。先试打一页，再按需打印或存为 PDF。</p></article>
@@ -41,7 +54,7 @@ footer{border-top:1px solid #e4dbce;margin-top:30px;align-items:flex-start}foote
 <article><b>03　会后</b><h3>导出记录，保存活动备份</h3><p>导出签到与中奖记录为 CSV，打印领奖签收表。要换电脑或接着办，用「备份活动」保存 JSON。</p></article></section>
 <section class="lottery"><div><h2>只从到场的人里抽</h2><p>抽奖默认只选已签到的人，后续轮次会排除已中奖者。每轮抽 1 到 10 人，按空格开始，再按一次停止。</p></div><img src="draw.jpg" width="1164" height="470" alt="投影演练画面，幸运奖抽取三人"></section>
 <section class="help" id="help"><div><h2>第一次使用</h2><p>请先用内置示例走一遍流程。</p></div>
-<div><details open><summary>怎样打开免费版？</summary><p>电脑下载并完整解压，在文件夹里找到「同席免费版-双击打开.html」，用近期桌面版 Edge 或 Chrome 打开。请勿在手机、网盘预览或压缩包里直接操作。无需安装插件或注册。</p></details>
+<div><details><summary>手机上可以试什么？</summary><p><a href="try.html">打开在线演练</a>，从 18 位已签到的虚构来宾中抽 3 人，再给迟到的同事补签。演练无需上传名单。正式办活动请用电脑免费版。</p></details><details open><summary>怎样打开电脑免费版？</summary><p>电脑下载并完整解压，在文件夹里找到「同席免费版-双击打开.html」，用近期桌面版 Edge 或 Chrome 打开。请勿直接在网盘预览或压缩包里运行。无需安装插件或注册。</p></details>
 <details><summary>名单保存在什么地方？</summary><p>名单由浏览器在本机处理。清理浏览器数据、换路径或改文件名可能影响保存。重要节点请及时备份。导出的 CSV 和 JSON 均为明文，请妥善保管。</p></details>
 <details><summary>免费版有哪些限制？</summary><p>每场最多 30 人，不限场次。仅限本人或所在团队的内部免费活动。请使用一台电脑和一个窗口。没有手机扫码、多端同步或第三方公证功能。请勿转售。</p></details>
 <details><summary>遇到问题怎么反馈？</summary><p>可向我的爱发电主页「同席工具箱」发私信，说明浏览器版本、操作步骤和报错文字。请不要发送真实来宾名单或活动备份。</p></details></div></section>
